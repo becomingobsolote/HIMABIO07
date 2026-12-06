@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengumuman Calon Anggota HIMA Biokewirausahaan IBI Kesatuan 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-orb bg-orb--green"></div>
+    <div class="bg-orb bg-orb--gold"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Landing Container -->
+  <main class="page-wrapper">
+    <section class="hero-card" aria-labelledby="mainTitle">
+      <header class="hero-header">
+        <div class="org-eyebrow">
+          <span class="org-eyebrow__rule" aria-hidden="true"></span>
+          <span>HIMA Biokewirausahaan IBI Kesatuan &bull; 2027</span>
+          <span class="org-eyebrow__rule" aria-hidden="true"></span>
+        </div>
+
+        <h1 id="mainTitle" class="hero-title">Pengumuman Calon Anggota HIMA Biokewirausahaan IBI Kesatuan 2027</h1>
+        <p class="hero-subtitle">Masukkan nama lengkapmu untuk melihat hasil.</p>
+      </header>
+
+      <form id="statusForm" class="check-form" novalidate>
+        <div class="input-group">
+          <label for="nameInput" class="sr-only">Nama Lengkap</label>
+          <div class="input-shell" id="inputShell">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20 21V19C20 16.7909 18.2091 15 16 15H8C5.79086 15 4 16.7909 4 19V21"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              />
+              <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.75" />
+            </svg>
+            <input
+              type="text"
+              id="nameInput"
+              name="fullName"
+              class="name-input"
+              placeholder="Masukkan nama lengkap..."
+              autocomplete="name"
+              spellcheck="false"
+              required
+            />
+          </div>
+          <p id="inputError" class="input-error" role="alert" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" id="checkBtn" class="btn-primary">
+          <span>Cek Status</span>
+          <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M4.167 10H15.833M15.833 10L10.833 5M15.833 10L10.833 15"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </form>
+
+      <footer class="hero-footer">
+        <span class="footer-divider" aria-hidden="true"></span>
+        <p>Official Candidate Selection Portal &bull; HIMA Biokewirausahaan IBI Kesatuan 2027</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ACCEPTED MODAL: VIP BOARDING PASS -->
+  <div
+    id="acceptedModal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="vipHeader"
+    hidden
+  >
+    <div class="modal-container modal-container--ticket">
+      <article class="boarding-pass">
+        <!-- Top Gold Header Strip -->
+        <header class="ticket-header">
+          <div class="ticket-header__brand">
+            <div>
+              <p class="ticket-org">HIMA Biokewirausahaan IBI Kesatuan</p>
+              <h2 id="vipHeader" class="ticket-title">VIP PASS - CANDIDATE EDITION</h2>
+            </div>
+          </div>
+          <div class="ticket-status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>DITERIMA</span>
+          </div>
+        </header>
+
+        <!-- Main Ticket Body -->
+        <div class="ticket-body">
+          <!-- Primary Section -->
+          <div class="ticket-main">
+            <div class="ticket-route">
+              <div class="route-point">
+                <span class="meta-label">ORIGIN</span>
+                <span class="route-code">REGENERASI</span>
+              </div>
+              <div class="route-track" aria-hidden="true">
+                <span class="route-line"></span>
+                <svg class="route-plane" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+                </svg>
+                <span class="route-line"></span>
+              </div>
+              <div class="route-point route-point--right">
+                <span class="meta-label">PERIOD</span>
+                <span class="route-code">2027</span>
+              </div>
+            </div>
+
+            <div class="ticket-fields">
+              <div class="ticket-field">
+                <span class="meta-label">PASSENGER NAME</span>
+                <p id="passengerName" class="passenger-name">-</p>
+              </div>
+
+              <div class="ticket-field">
+                <span class="meta-label">DESTINATION</span>
+                <p class="destination-text">HIMA Biokewirausahaan</p>
+              </div>
+            </div>
+
+            <div class="ticket-meta-grid">
+              <div class="meta-cell">
+                <span class="meta-label">GATE</span>
+                <span class="meta-value">BIO-07</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">CLASS</span>
+                <span class="meta-value">Business</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-label">BOARDING</span>
+                <span class="meta-value">Segera</span>
+              </div>
+            </div>
+
+            <div class="appreciation-box">
+              <p class="appreciation-text">
+                Selamat atas pencapaianmu! Terima kasih yang sebesar-besarnya atas setiap waktu, tenaga, dedikasi, serta komitmen yang sudah kamu curahkan sepanjang rangkaian proses regenerasi ini. Kami melihat dan sangat mengapresiasi setiap usaha, ketulusan, dan semangat belajar yang kamu tunjukkan di setiap tahapannya.
+              </p>
+              <p class="appreciation-text">
+                Selamat bergabung dan selamat melangkah ke babak baru bersama keluarga besar HIMA IBI Kesatuan 2027. Semoga langkah ini menjadi awal dari banyak pengalaman berharga, kontribusi nyata, serta kebersamaan yang hangat dan bermakna. Perjalanan hebatmu sebagai Calon Anggota HIMA Biokewirausahaan IBI Kesatuan 2027 baru saja dimulai!
+              </p>
+            </div>
+          </div>
+
+          <!-- Tear-off Perforation Divider with Ticket Cutouts -->
+          <div class="ticket-divider" aria-hidden="true">
+            <span class="ticket-notch ticket-notch--start"></span>
+            <span class="ticket-dashed-line"></span>
+            <span class="ticket-notch ticket-notch--end"></span>
+          </div>
+
+          <!-- Ticket Stub / Barcode Section -->
+          <div class="ticket-stub">
+            <div class="stub-top">
+              <span class="meta-label">BOARDING PASS ID</span>
+              <span class="stub-code" id="passSerial">2027.HIMA-BIO07</span>
+            </div>
+
+            <div class="barcode-wrap" aria-label="Ilustrasi barcode tiket">
+              <svg class="barcode-svg" viewBox="0 0 220 54" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                <rect x="2" y="4" width="4" height="40" />
+                <rect x="9" y="4" width="2" height="40" />
+                <rect x="14" y="4" width="6" height="40" />
+                <rect x="23" y="4" width="2" height="40" />
+                <rect x="28" y="4" width="4" height="40" />
+                <rect x="36" y="4" width="1.5" height="40" />
+                <rect x="40" y="4" width="5" height="40" />
+                <rect x="48" y="4" width="3" height="40" />
+                <rect x="54" y="4" width="2" height="40" />
+                <rect x="60" y="4" width="6" height="40" />
+                <rect x="69" y="4" width="2" height="40" />
+                <rect x="74" y="4" width="4" height="40" />
+                <rect x="81" y="4" width="2" height="40" />
+                <rect x="86" y="4" width="5" height="40" />
+                <rect x="94" y="4" width="1.5" height="40" />
+                <rect x="99" y="4" width="3" height="40" />
+                <rect x="105" y="4" width="6" height="40" />
+                <rect x="114" y="4" width="2" height="40" />
+                <rect x="120" y="4" width="4" height="40" />
+                <rect x="127" y="4" width="2" height="40" />
+                <rect x="132" y="4" width="5" height="40" />
+                <rect x="140" y="4" width="3" height="40" />
+                <rect x="147" y="4" width="2" height="40" />
+                <rect x="152" y="4" width="6" height="40" />
+                <rect x="161" y="4" width="2" height="40" />
+                <rect x="166" y="4" width="4" height="40" />
+                <rect x="173" y="4" width="1.5" height="40" />
+                <rect x="178" y="4" width="5" height="40" />
+                <rect x="186" y="4" width="3" height="40" />
+                <rect x="192" y="4" width="2" height="40" />
+                <rect x="198" y="4" width="5" height="40" />
+                <rect x="206" y="4" width="2" height="40" />
+                <rect x="211" y="4" width="6" height="40" />
+              </svg>
+              <span class="barcode-digits">HIMA BIO &bull; 2027</span>
+            </div>
+
+            <button type="button" id="closeAcceptedBtn" class="btn-ticket-close">Tutup</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- NOT FOUND MODAL -->
+  <div
+    id="notFoundModal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="notFoundHeader"
+    hidden
+  >
+    <div class="modal-container modal-container--neutral">
+      <div class="neutral-card">
+        <div class="neutral-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" />
+            <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M9 9L13 13M13 9L9 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h2 id="notFoundHeader" class="neutral-title">Nama Tidak Ditemukan</h2>
+        <p id="notFoundText" class="neutral-text"></p>
+
+        <button type="button" id="retryBtn" class="btn-secondary">Coba Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
